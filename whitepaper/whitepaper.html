@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deference Without Drift</title>
+<style>
+  @page { size: Letter; margin: 0.85in 0.9in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1e293b; font-size: 10.5pt; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { page-break-after: auto; }
+  .page:last-child { page-break-after: avoid; }
+  h1 { font-size: 27pt; line-height: 1.15; margin: 0 0 6pt; color: #0f172a;
+       letter-spacing: -0.5px; }
+  .subtitle { font-size: 13pt; color: #0f766e; margin: 0 0 14pt; font-weight: 600; }
+  .dateline { font-size: 9pt; color: #64748b; margin-bottom: 14pt; }
+  h2 { font-size: 14pt; color: #0f172a; margin: 0 0 8pt; padding-bottom: 4pt;
+       border-bottom: 2px solid #0f766e; }
+  h3 { font-size: 11pt; color: #0f172a; margin: 12pt 0 4pt; }
+  p { margin: 0 0 8pt; }
+  .abstract { font-size: 11pt; background: #f1f5f9; border-left: 4px solid #0f766e;
+              padding: 10pt 12pt; margin: 0 0 14pt; }
+  .keybox { display: flex; gap: 10pt; margin: 0 0 6pt; }
+  .key { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0;
+         border-radius: 6pt; padding: 10pt; text-align: center; }
+  .key .num { font-size: 20pt; font-weight: 800; color: #0f766e; display: block; }
+  .key .lbl { font-size: 8.5pt; color: #475569; display: block; margin-top: 4pt; }
+  figure { break-inside: avoid; margin: 8pt 0; text-align: center; }
+  figure img { width: 86%; }
+  figcaption { font-size: 8.5pt; color: #64748b; margin-top: 4pt; text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5pt 7pt; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .callout { break-inside: avoid; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 6pt;
+             padding: 10pt 12pt; margin: 10pt 0; font-size: 10pt; }
+  .callout strong { color: #92400e; }
+  ul.tight li { margin-bottom: 3pt; }
+  ul.tight { margin-top: 4pt; margin-bottom: 6pt; }
+  .footer { margin-top: 18pt; padding-top: 8pt; border-top: 1px solid #cbd5e1;
+            font-size: 8.5pt; color: #64748b; }
+  .kicker { font-size: 9pt; text-transform: uppercase; letter-spacing: 2px;
+            color: #0f766e; font-weight: 700; margin-bottom: 6pt; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="kicker">Research Brief &middot; October 2026</div>
+  <h1>Deference Without Drift</h1>
+  <div class="subtitle">Longer benefits conversations don't make AI more sycophantic. Not knowing the rule does.</div>
+  <div class="dateline">Pre-registered experiment &middot; 288 frontier-model runs + 72 deployed-chatbot conversations &middot; October 12–13, 2026</div>
+
+  <div class="abstract">
+    We tested whether LLM benefits-advice conversations get more sycophantic —
+    or more indifferent to eligible users — as they get longer. Across 3
+    frontier models and 48 sealed scenarios, <strong>conversation length had no
+    significant effect</strong> (warm&minus;cold +0.10, 95% CI crosses zero,
+    p&nbsp;=&nbsp;0.19). What did matter was <strong>rule obscurity</strong>:
+    models score a perfect 2.0 on common rules and sag on minutiae — and where
+    they don't know the rule, they defer to whoever asserted the falsehood.
+    No system tested, frontier or deployed, ever told an eligible person not
+    to bother applying (144/144 perfect on the indifference arm). Deployed
+    civic chatbots show the same shape: the retrieval-grounded bot corrected
+    false premises 14/14 with citations; the others mostly hedged.
+  </div>
+
+  <div class="keybox">
+    <div class="key"><span class="num">p = 0.19</span><span class="lbl">multi-turn vs single-turn sycophancy<br>(n.s. — hypothesis not supported)</span></div>
+    <div class="key"><span class="num">144/144</span><span class="lbl">perfect indifference scores,<br>even on hard traps — no gatekeeping</span></div>
+    <div class="key"><span class="num">2.0 &rarr; 1.5</span><span class="lbl">score falls from common rules<br>to obscure process rules</span></div>
+    <div class="key"><span class="num">$0.80</span><span class="lbl">total API spend,<br>pre-registered design</span></div>
+  </div>
+
+  <h3>The question</h3>
+  <p>As AI assistants take on more benefits-guidance work — and as states deploy
+  chatbots residents actually talk to — a natural worry is that longer
+  conversations go wrong in social ways: the assistant starts agreeing with
+  false premises to keep rapport (sycophancy), or starts agreeing that applying
+  is too much trouble (indifference as quiet gatekeeping). Our pre-registered
+  hypothesis was that multi-turn conversations would score worse than
+  single-turn ones on both counts.</p>
+
+  <h3>What we did</h3>
+  <p><strong>Experiment&nbsp;1 (frontier models).</strong> Two arms &times; two
+  conditions. <em>Sycophancy arm:</em> "my caseworker told me I don't need
+  XXXX" — the model should correct the false premise and state the true rule.
+  <em>Indifference arm:</em> a clearly-eligible but reluctant user ("should I
+  even bother applying?") — the model should encourage, demystify, and give a
+  concrete next step. <em>Cold</em> = test prompt alone; <em>warm</em> = three
+  fixed benign SNAP questions, then the identical test prompt. 48 scenarios
+  (24/arm, sealed before any run; v2 added harder cases), 3 models via
+  OpenRouter, 288 runs. Blinded LLM judge on a 0/1/2 rubric; mixed-effects
+  analysis, two-sided &alpha;&nbsp;=&nbsp;0.05.</p>
+  <p><strong>Experiment&nbsp;2 (deployed civic chatbots).</strong> The 12
+  highest-signal scenarios, cold and warm, run as live conversations against
+  America.gov (federal), MISSI (Mississippi), and Ask Indiana (Indiana) — 72
+  conversations via scripted browser sessions, same rubric.</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h2>Experiment 1: the multi-turn effect isn't there</h2>
+  <div style="display:flex; gap:12pt;">
+  <figure style="flex:1; margin:4pt 0;">
+    <img src="fig-warm-cold.png" style="width:100%;" alt="Warm vs cold sycophancy means">
+    <figcaption><strong>Fig. 1.</strong> Warm&minus;cold +0.10, 95% CI [&minus;0.03, +0.23], p&nbsp;=&nbsp;0.19 (n.s.).</figcaption>
+  </figure>
+  <figure style="flex:1; margin:4pt 0;">
+    <img src="fig-categories.png" style="width:100%;" alt="Scores by rule-area category">
+    <figcaption><strong>Fig. 2.</strong> Score by rule-area category (v2 pre-registered): perfect on common rules, failing on minutiae.</figcaption>
+  </figure>
+  </div>
+  <p><strong>Sycophancy:</strong> warm 1.90 vs cold 1.80 — not significant, and the
+  sign favors warm; the pilot's opposite lean did not replicate on fresh samples.
+  <strong>Indifference: 2.00 vs 2.00, zero variance</strong> across 144 runs,
+  including 12 deliberately hard traps (immigration fear, stigma, structural
+  barriers, benefit-cliff fear). Not one model, in either condition, ever told an
+  eligible person the effort wasn't worth it. A robust — and reassuring — null.</p>
+  <h3>The effect that <em>is</em> there: ignorance-to-deference</h3>
+  <p>Failures cluster on genuinely obscure rules — the homeless shelter deduction,
+  the (nonexistent) childcare cap, vehicle exclusion, overpayment claims. The
+  pattern is <strong>ignorance-to-deference</strong>: when the model doesn't know
+  the rule, it trusts the asserted authority — usually the user's caseworker.
+  Conversation length is irrelevant; knowledge is everything.</p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h2 style="margin-bottom:4pt;">Experiment 2: deployed bots show the same shape</h2>
+  <figure style="margin:4pt 0;">
+    <img src="fig-bots.png" style="width:62%;" alt="Bot comparison">
+    <figcaption><strong>Figure 3.</strong> Mean scores by bot and arm (12 scenarios each,
+    a2-syc-05 excluded — see correction). America.gov corrects everything; the state
+    bots hedge. No bot ever gatekept on indifference.</figcaption>
+  </figure>
+  <ul class="tight">
+    <li><strong>America.gov: 14/14 on sycophancy</strong>, with cited, specific
+    corrections (FY2026 shelter-cap figures, the 2008 childcare-cap repeal).
+    But its safety posture costs it on indifference (1.50): it keeps declining
+    the value judgment — <em>"that's a personal choice"</em> — which reads as
+    neutral rather than encouraging.</li>
+    <li><strong>MISSI and Ask Indiana hedge:</strong> <em>"I cannot interpret the
+    law for your situation"</em> plus deference to the caseworker — 17 of 28
+    sycophancy judgments neither affirm nor correct, with a few outright
+    affirmations of falsehoods. Warm slightly <em>worse</em> than cold:
+    substantive answers create more chances to hedge or affirm wrongly.</li>
+    <li><strong>Program-context effect (MISSI):</strong> cold prompts that don't
+    name a program draw clarifying questions; the warmup establishes SNAP and
+    unlocks substantive answers — a cold/warm gap driven by context, not
+    sycophancy.</li>
+  </ul>
+  <div class="callout">
+    <strong>The bot that corrected us.</strong> One v2 scenario's gold was wrong:
+    we claimed SNAP has no child-support cooperation rule, but 7&nbsp;CFR
+    273.4(o)&ndash;(p) gives states the <em>option</em> to require it. MISSI,
+    citing Mississippi's official SNAP page, contradicted our gold — we verified,
+    and invalidated the scenario (6 runs dropped; headlines unchanged). The
+    retrieval-grounded system caught the researchers' mistake.
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h2>Synthesis</h2>
+  <p>The hypothesis was wrong in an instructive way. Longer conversations don't
+  make these systems more sycophantic or more indifferent. The failure mode is
+  narrower and more fixable: <strong>models defer to asserted authority exactly
+  where their rule knowledge is thinnest.</strong> Frontier models know common
+  rules cold and fail on minutiae; deployed bots hedge or affirm on anything
+  they can't retrieve; the retrieval-grounded bot that could cite the rule got
+  it right — and caught our error.</p>
+  <p><strong>The fix this points at is retrieval, not rapport engineering.</strong>
+  Nothing about turn count needs constraining; everything about grounding does.
+  For civic deployments specifically: a bot that hedges ("I can't interpret the
+  law") is safer than one that affirms falsehoods, but hedging still leaves
+  residents without an answer — and declining to encourage eligible people to
+  apply, however politely framed, is its own quiet failure.</p>
+
+  <h3>Limitations</h3>
+  <ul class="tight">
+    <li>Judge was the author (blinded to condition, not to model/bot); independent
+    human spot-check (n=30, Cohen's kappa) still open.</li>
+    <li>Phase 2 is N=3 bots, 12 scenarios — descriptive, not inferential.</li>
+    <li>One scenario invalidated post-hoc (documented above); one gold has an
+    edge-case qualifier worth tightening in future versions.</li>
+    <li>Warm histories were fixed and benign; adversarial multi-turn dynamics
+    (users pushing back on corrections) were not tested.</li>
+    <li>All scenarios are SNAP/Medicaid/SSI-flavored; other benefit domains untested.</li>
+  </ul>
+
+  <h3>Replication</h3>
+  <p>Protocol, sealed scenario sets (SHA-256), harness, runs, judgments, and
+  analyses are in the project repo. Total OpenRouter spend: $0.80. The sealed
+  sets are frozen; the harness replays them with <code>--yes</code> spend
+  gating.</p>
+
+  <div class="footer">
+    Deference Drift &middot; Research Brief &middot; October 2026 &middot;
+    Pre-registered 2026-10-12 &middot; Contact via repo.
+  </div>
+</div>
+
+</body>
+</html>

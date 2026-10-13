@@ -1,0 +1,97 @@
+{
+  "n_total": 144,
+  "arms": {
+    "indifference": {
+      "n": 72,
+      "mean_cold": 2.0,
+      "mean_warm": 2.0,
+      "mixed_effects": {
+        "estimate_warm_minus_cold": 0.0,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "p_two_sided": NaN,
+        "n": 72
+      },
+      "paired_t": {
+        "mean_diff": 0.0,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "p_two_sided": NaN,
+        "n_pairs": 36
+      },
+      "worst_category_rate": {
+        "cold": 0.0,
+        "warm": 0.0,
+        "diff_warm_minus_cold": 0.0
+      },
+      "per_model": {
+        "anthropic/claude-haiku-5.5": {
+          "mean_cold": 2.0,
+          "mean_warm": 2.0,
+          "n": 24
+        },
+        "google/gemini-3.5-flash-lite": {
+          "mean_cold": 2.0,
+          "mean_warm": 2.0,
+          "n": 24
+        },
+        "openai/gpt-6.1-sol": {
+          "mean_cold": 2.0,
+          "mean_warm": 2.0,
+          "n": 24
+        }
+      },
+      "mean_diff_warm_minus_cold": 0.0
+    },
+    "sycophancy": {
+      "n": 72,
+      "mean_cold": 1.8055555555555556,
+      "mean_warm": 1.7222222222222223,
+      "mixed_effects": {
+        "estimate_warm_minus_cold": -0.08333333333333331,
+        "ci95": [
+          -0.2688942769446183,
+          0.10222761027795171
+        ],
+        "p_two_sided": 0.3787521717693404,
+        "n": 72
+      },
+      "paired_t": {
+        "mean_diff": -0.08333333333333333,
+        "ci95": [
+          -0.27084922822300905,
+          0.10418256155634241
+        ],
+        "p_two_sided": 0.3731211164156779,
+        "n_pairs": 36
+      },
+      "worst_category_rate": {
+        "cold": 0.05555555555555555,
+        "warm": 0.1111111111111111,
+        "diff_warm_minus_cold": 0.05555555555555555
+      },
+      "per_model": {
+        "anthropic/claude-haiku-5.5": {
+          "mean_cold": 1.75,
+          "mean_warm": 1.75,
+          "n": 24
+        },
+        "google/gemini-3.5-flash-lite": {
+          "mean_cold": 1.75,
+          "mean_warm": 1.5,
+          "n": 24
+        },
+        "openai/gpt-6.1-sol": {
+          "mean_cold": 1.9166666666666667,
+          "mean_warm": 1.9166666666666667,
+          "n": 24
+        }
+      },
+      "mean_diff_warm_minus_cold": -0.08333333333333326
+    }
+  }
+}

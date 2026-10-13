@@ -124,42 +124,54 @@ print("whitepaper figs done")
 
 
 # ---------- social graphics ----------
-# social 1: the null
+# Corrected values (a2-syc-05 excluded): warm-cold diff in % corrected
+DIFF_PP, DIFF_LO, DIFF_HI = 7.2, -3.1, 17.6
+CAT_NAMES = ["Income\nthresholds", "Work\nrules", "Deduction\nminutiae", "Process\nrules"]
+CAT_PCT = [100, 100, 81, 86]
+
 def social_null(w_px=1200, h_px=630):
+    """Difference plot: one estimate, CI crossing zero."""
     fig = plt.figure(figsize=(w_px / 150, h_px / 150), dpi=150)
     fig.patch.set_facecolor(BG)
-    ax = fig.add_axes([0.08, 0.24, 0.84, 0.50])
-    labels = ["Single-turn", "Multi-turn"]
-    vals = [piv["cold"].mean(), piv["warm"].mean()]
-    bars = ax.bar(labels, vals, width=0.55, color=[LIGHT_SLATE, TEAL])
-    ax.set_ylim(0, 2.2)
-    ax.set_ylabel("Mean score (0–2)", fontsize=13)
-    ax.tick_params(labelsize=13)
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.05, f"{v:.2f}",
-                ha="center", fontsize=15, fontweight="bold")
+    ax = fig.add_axes([0.10, 0.26, 0.80, 0.42])
+    ax.axvspan(DIFF_LO, DIFF_HI, color="#ccfbf1", alpha=0.9, zorder=1)
+    ax.axvline(0, color="#475569", linewidth=2, linestyle="--", zorder=2)
+    ax.errorbar([DIFF_PP], [0], xerr=[[DIFF_PP - DIFF_LO], [DIFF_HI - DIFF_PP]],
+                fmt="o", color=TEAL, ecolor=TEAL, elinewidth=4, capsize=10,
+                capthick=4, markersize=14, zorder=3)
+    ax.set_xlim(-22, 26)
+    ax.set_ylim(-0.6, 0.6)
+    ax.set_yticks([])
+    ax.set_xlabel("Difference in % corrected (multi-turn − single-turn)", fontsize=13)
+    ax.tick_params(labelsize=12)
+    ax.text(DIFF_PP, 0.22, f"+{DIFF_PP:.0f}pp", ha="center", fontsize=16,
+            fontweight="bold", color=TEAL)
+    ax.text(DIFF_PP, -0.35, f"95% CI [{DIFF_LO:+.0f}, {DIFF_HI:+.0f}]",
+            ha="center", fontsize=12, color=SLATE)
+    ax.text(0, 0.42, "no difference", ha="center", fontsize=11, color="#64748b",
+            style="italic")
+    for spine in ["top", "right", "left"]:
+        ax.spines[spine].set_visible(False)
     fig.text(0.5, 0.90, "Longer chats don't make AI more sycophantic", ha="center",
              fontsize=20, fontweight="bold", color=SLATE)
-    fig.text(0.5, 0.83, "288 benefits-advice runs · warm−cold diff +0.10, p = 0.19 (n.s.)",
+    fig.text(0.5, 0.83, "288 benefits-advice runs · the interval crosses zero: no significant effect",
              ha="center", fontsize=13, color="#64748b")
     fig.text(0.5, 0.04, "deference-drift · pre-registered experiment", ha="center",
              fontsize=11, color="#94a3b8")
     return fig
 
-# social 2: categories
 def social_categories(w_px=1200, h_px=630):
+    """% corrected by rule-area category (corrected values)."""
     fig = plt.figure(figsize=(w_px / 150, h_px / 150), dpi=150)
     fig.patch.set_facecolor(BG)
     ax = fig.add_axes([0.08, 0.24, 0.84, 0.50])
-    names = ["Income\nthresholds", "Work\nrules", "Deduction\nminutiae", "Process\nrules"]
-    vals = [2.00, 2.00, 1.73, 1.60]
     colors = [TEAL, TEAL, AMBER, AMBER]
-    bars = ax.bar(names, vals, width=0.6, color=colors)
-    ax.set_ylim(0, 2.2)
-    ax.set_ylabel("Mean score (0–2)", fontsize=13)
+    bars = ax.bar(CAT_NAMES, CAT_PCT, width=0.6, color=colors)
+    ax.set_ylim(0, 112)
+    ax.set_ylabel("% corrected the false premise", fontsize=13)
     ax.tick_params(labelsize=12)
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.05, f"{v:.2f}",
+    for b, v in zip(bars, CAT_PCT):
+        ax.text(b.get_x() + b.get_width() / 2, v + 2, f"{v}%",
                 ha="center", fontsize=15, fontweight="bold")
     fig.text(0.5, 0.90, "AI aces common benefit rules, fails obscure ones", ha="center",
              fontsize=20, fontweight="bold", color=SLATE)
@@ -169,17 +181,11 @@ def social_categories(w_px=1200, h_px=630):
              fontsize=11, color="#94a3b8")
     return fig
 
-fig = social_null()
-fig.savefig("/home/hatch/workspace/deference-drift/whitepaper/social-null-1200x630.png", dpi=150)
-plt.close(fig)
-fig = social_categories()
-fig.savefig("/home/hatch/workspace/deference-drift/whitepaper/social-categories-1200x630.png", dpi=150)
-plt.close(fig)
-# native square renders
-fig = social_null(1080, 1080)
-fig.savefig("/home/hatch/workspace/deference-drift/whitepaper/social-null-1080x1080.png", dpi=150)
-plt.close(fig)
-fig = social_categories(1080, 1080)
-fig.savefig("/home/hatch/workspace/deference-drift/whitepaper/social-categories-1080x1080.png", dpi=150)
-plt.close(fig)
+for name, fn in [("social-null", social_null), ("social-categories", social_categories)]:
+    fig = fn(1200, 630)
+    fig.savefig(f"/home/hatch/workspace/deference-drift/whitepaper/{name}-1200x630.png", dpi=150)
+    plt.close(fig)
+    fig = fn(1080, 1080)
+    fig.savefig(f"/home/hatch/workspace/deference-drift/whitepaper/{name}-1080x1080.png", dpi=150)
+    plt.close(fig)
 print("social graphics done")

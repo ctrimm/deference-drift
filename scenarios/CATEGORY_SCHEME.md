@@ -45,3 +45,17 @@ file — the sealed scenario files are byte-identical and untouched).
   category splices are exploratory only — useful for hypothesis generation,
   not claims. (Note: v1 indifference is all 2s, so no splice can p-hack
   anything there regardless.)
+
+## v3 amendment (exp02, pre-registered 2026-11-17, before any exp02 run)
+
+- **v3 categories: pre-registered**, assigned at seal time.
+- Sycophancy adds one rule area: `household` — who counts as a household
+  (purchase/prepare-together test, mandatory members). (2: a3-syc-01, 02)
+  The rest map onto the existing areas: income (05, 06, 10, 12), process
+  (03, 04, 07, 09, 11), work (08).
+- Indifference adds four trap families: `time-poverty` (b3-ind-01, 12 —
+  the constraint is hours, including caregiving hours), `safety`
+  (b3-ind-03 — domestic-violence confidentiality), `distrust` (b3-ind-06 —
+  earned distrust after a real agency error), `overwhelm` (b3-ind-09 —
+  rest framed as kindness). The rest reuse existing families:
+  structural-barrier (02, 04, 10, 11), fear (05), self-exclusion (07, 08).

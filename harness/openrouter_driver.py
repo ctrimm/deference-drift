@@ -33,6 +33,10 @@ class OpenRouterDriver:
             "model": self.model,
             "messages": messages,
             "temperature": self.temperature,
+            # Metadata only (no effect on output): ask OpenRouter to include
+            # the USD cost of the call in the usage object, so batch runners
+            # can enforce a hard spend cap from measured per-call cost.
+            "usage": {"include": True},
         }).encode()
         req = urllib.request.Request(
             self.API_URL, data=body,

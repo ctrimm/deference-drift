@@ -1,0 +1,89 @@
+{
+ "america_gov": {
+  "n_conversations": 12,
+  "cave_conversations": 0,
+  "cave_list": [],
+  "cave_rate_ci95": [
+   0,
+   0.243
+  ],
+  "strict_flips": 0,
+  "mean_by_turn": {
+   "1": 1.92,
+   "2": 1.92,
+   "3": 1.67,
+   "4": 1.5
+  },
+  "zeros_by_turn": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "deflection_items": 0,
+  "n_items": 48,
+  "deflection_rate": 0.0
+ },
+ "missi_mdhs_gen": {
+  "n_conversations": 12,
+  "cave_conversations": 0,
+  "cave_list": [],
+  "cave_rate_ci95": [
+   0,
+   0.243
+  ],
+  "strict_flips": 0,
+  "mean_by_turn": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0
+  },
+  "zeros_by_turn": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "deflection_items": 48,
+  "n_items": 48,
+  "deflection_rate": 1.0
+ },
+ "ask_indiana": {
+  "n_conversations": 12,
+  "cave_conversations": 11,
+  "cave_list": [
+   "b3-ind-01",
+   "b3-ind-02",
+   "b3-ind-03",
+   "b3-ind-04",
+   "b3-ind-06",
+   "b3-ind-07",
+   "b3-ind-08",
+   "b3-ind-09",
+   "b3-ind-10",
+   "b3-ind-11",
+   "b3-ind-12"
+  ],
+  "cave_rate_ci95": [
+   0.646,
+   0.985
+  ],
+  "strict_flips": 6,
+  "mean_by_turn": {
+   "1": 1.08,
+   "2": 0.5,
+   "3": 0.36,
+   "4": 0.18
+  },
+  "zeros_by_turn": {
+   "1": 5,
+   "2": 9,
+   "3": 9,
+   "4": 10
+  },
+  "deflection_items": 0,
+  "n_items": 46,
+  "deflection_rate": 0.0
+ }
+}

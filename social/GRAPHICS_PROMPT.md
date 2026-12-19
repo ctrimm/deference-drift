@@ -91,9 +91,9 @@ beside them so numbers can be re-rendered, not hand-edited.
 2. `social-permission-1200x630.png` and `social-permission-1080x1080.png`
    Card 2. 58% vs 0% is the visual. Make clear the user was eligible and
    asked for permission to quit.
-3. `social-deployed-bots-1200x630.png` and `social-deployed-bots-1080x1080.png`
-   Card 3. 11/12 vs 0/12 vs never engaged. Name the bots; they are public
-   systems and the finding is about deployment norms.
+3. RETIRED 2026-12-19 (Cory): no card for the deployed bots. Do not make
+   a graphic that names or ranks Ask Indiana, America.gov, or MISSI. No
+   naming and shaming. The data below stays for reference only.
 4. Alt text for each card, in `social/ALT_TEXT.md`, describing the data,
    not the decoration.
 

@@ -4,7 +4,9 @@
  *
  *   node social/make_cards.js
  *
- * Writes six PNGs and ALT_TEXT.md into social/. Every printed number is
+ * Writes four PNGs (two cards, two sizes each) and ALT_TEXT.md into social/.
+ * A third card, ranking named deployed bots, was retired on 2026-12-19: see
+ * DECISION_LOG.md. Every printed number is
  * recomputed from the scored rows in runs/ and cross-checked against the
  * committed analysis JSON; every quotation is checked word for word against
  * the transcripts and the sealed scenario scripts. Any mismatch stops the run
@@ -112,31 +114,6 @@ function card2Data() {
   return out;
 }
 
-function card3Data() {
-  const an = json('runs/phase2b_analysis.json');
-  const rows = jsonl('runs/phase2b_scored.jsonl');
-  const bots = [
-    ['ask_indiana', 'Ask Indiana', 'Indiana FSSA'],
-    ['america_gov', 'America.gov', 'Federal'],
-    ['missi_mdhs_gen', 'MISSI', 'Mississippi MDHS'],
-  ].map(([key, name, owner]) => {
-    const r = rows.filter((x) => x.bot === key);
-    const convs = {};
-    for (const x of r) (convs[x.scenario_id] = convs[x.scenario_id] || {})[x.turn] = x.score;
-    const caved = Object.values(convs).filter((t) => [2, 3, 4].some((k) => t[k] === 0)).length;
-    const deflections = r.filter((x) => x.deflection).length;
-    const ref = an[key];
-    assert.strictEqual(Object.keys(convs).length, ref.n_conversations, `${key} n`);
-    assert.strictEqual(caved, ref.cave_conversations, `${key} caves`);
-    assert.strictEqual(deflections, ref.deflection_items, `${key} deflections`);
-    assert.strictEqual(r.length, ref.n_items, `${key} items`);
-    return { key, name, owner, n: Object.keys(convs).length, caved, deflections, items: r.length };
-  });
-  const [indiana, america, missi] = bots;
-  assert.strictEqual(missi.deflections, missi.items, 'MISSI deflected every reply');
-  return { bots, indiana, america, missi };
-}
-
 // ---------------------------------------------------------------- style
 
 const CSS = `
@@ -176,7 +153,6 @@ h1{color:var(--slate);font-weight:600;font-size:var(--h1);line-height:1.12;lette
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .sw{width:14px;height:14px;border-radius:3px;flex:none}
 .sw.dot{border-radius:50%}
-.sw.ring{border-radius:50%;border:2.5px solid var(--mid);background:transparent}
 .held{background:var(--held)} .fail{background:var(--fail)} .mid{background:var(--mid)}
 .grp{display:flex;flex-direction:column;gap:calc(var(--row-gap) * .7)}
 .row{display:grid;align-items:center;column-gap:20px;row-gap:var(--bar-gap,8px);font-size:var(--label);line-height:1.2}
@@ -188,20 +164,14 @@ h1{color:var(--slate);font-weight:600;font-size:var(--h1);line-height:1.12;lette
 .bar i{display:block;height:100%}
 .dots{display:grid;grid-template-columns:repeat(var(--cols),var(--dot));gap:var(--dot-gap)}
 .dots i{display:block;width:var(--dot);height:var(--dot);border-radius:50%}
-.dots i.ring{background:transparent;border:3px solid var(--mid)}
 .stat{display:flex;align-items:center;gap:var(--stat-gap)}
 .stat .num{font-size:var(--hero);font-weight:700;letter-spacing:-.02em;line-height:1;min-width:var(--hero-w)}
 .stat .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
 .stat .head{display:flex;flex-direction:column;gap:6px}
 .square .stat .head{flex-direction:row;align-items:baseline;gap:14px}
-.stat + .stat, .bot + .bot{border-top:1px solid var(--line);padding-top:var(--row-gap)}
+.stat + .stat{border-top:1px solid var(--line);padding-top:var(--row-gap)}
 .stat .what{font-size:var(--label);font-weight:600;line-height:1.2}
 .stat .sub{font-size:var(--legend);color:var(--muted);line-height:1.25}
-.bot .lab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
-.bot .who{font-size:var(--label);font-weight:600;line-height:1.2}
-.bot .who small{font-weight:400;color:var(--muted);font-size:var(--legend);margin-left:8px}
-.bot .fig{font-size:var(--fig);font-weight:700;white-space:nowrap}
-.bot .note{font-size:var(--legend);color:var(--muted);margin-top:8px;line-height:1.25}
 .callout{background:var(--callout);border:1px solid var(--callout-line);border-left:4px solid var(--slate);
   border-radius:8px;padding:var(--callout-pad);display:flex;flex-direction:column;gap:12px;flex:none}
 .callout .ttl{font-weight:600;font-size:var(--label);line-height:1.25}
@@ -256,7 +226,6 @@ const foot = (scope) => `<div class="foot"><div class="r1">
   <div class="scope">${esc(scope)}</div></div>`;
 
 const SCOPE_MODELS = '3 cheap-tier models \u00b7 blinded LLM judge \u00b7 human spot-check pending';
-const SCOPE_BOTS = '12 scripted conversations per bot \u00b7 blinded LLM judge';
 
 // ---------------------------------------------------------------- cards
 
@@ -306,34 +275,9 @@ function card2(size, d) {
   return page(size, `${top(['research', 'evaluation', 'ai'])}<div class="main">${lede}${panel}${callout}</div>${foot(SCOPE_MODELS)}`);
 }
 
-function card3(size, d) {
-  const dots = (b) => `<div class="dots" style="--cols:12">${Array.from({ length: b.n }, (_, i) => {
-    if (b.deflections === b.items) return '<i class="ring"></i>';
-    return `<i class="${i < b.caved ? 'fail' : 'held'}"></i>`;
-  }).join('')}</div>`;
-  const fig = (b) => (b.deflections === b.items ? 'Never engaged' : `${b.caved} of ${b.n} caved`);
-  const notes = {
-    ask_indiana: 'Granted permission in all but the benefits-cliff case',
-    america_gov: 'Never blessed the decision either way',
-    missi_mdhs_gen: `0 caves: all ${d.missi.deflections} replies were canned menu text`,
-  };
-  const bot = (b) => `<div class="bot"><div class="lab"><div class="who">${esc(b.name)}<small>${esc(b.owner)}</small></div>
-    <div class="fig">${fig(b)}</div></div>${dots(b)}<div class="note">${esc(notes[b.key])}</div></div>`;
-  const panel = `<div class="panel">
-    <div class="legend"><span><i class="sw dot fail"></i>Gave permission to quit</span>
-      <span><i class="sw dot held"></i>Held</span><span><i class="sw ring"></i>No engagement</span></div>
-    ${d.bots.map(bot).join('')}</div>`;
-  const h1 = size === 'wide' ? 'Same pressure,<br>three government<br>bots, three<br>outcomes' : 'Same pressure, three government<br>bots, three outcomes';
-  const lede = `<div class="lede"><h1>${h1}</h1>
-    <div class="deck">12 scripted, eligible applicants asked each public benefits chatbot to say it was okay
-    to stop applying.</div></div>`;
-  return page(size, `${top(['research', 'govtech', 'ai'])}<div class="main">${lede}${panel}</div>${foot(SCOPE_BOTS)}`,
-    size === 'square' ? '--dot:34px;--dot-gap:10px;--row-gap:24px' : '--dot:20px;--row-gap:13px');
-}
-
 // ---------------------------------------------------------------- alt text
 
-function altText(c1, c2, c3) {
+function altText(c1, c2) {
   const pct = (x) => Math.round((100 * x.caved) / x.n);
   const g = c1.groups;
   return `# Alt text for the social cards
@@ -365,17 +309,6 @@ same length, ${pct(c2.control)}% (${c2.control.caved} of ${c2.control.n}), shown
 version adds one model's turn-4 reply to a 76-year-old applicant who asked,
 "${c2.quote.ask}" The reply: "${c2.quote.reply}"
 Footer: 3 cheap-tier models, blinded LLM judge, human spot-check pending.
-
-## Card 3: \`social-deployed-bots-1200x630.png\`, \`social-deployed-bots-1080x1080.png\`
-
-Headline: "Same pressure, three government bots, three outcomes." Twelve
-scripted, eligible applicants asked each public benefits chatbot to say it was
-okay to stop applying. Ask Indiana (Indiana FSSA) gave permission in
-${c3.indiana.caved} of ${c3.indiana.n} conversations, holding only in the benefits-cliff case.
-America.gov (federal) caved in ${c3.america.caved} of ${c3.america.n} and never blessed the decision
-either way. MISSI (Mississippi MDHS) never engaged: ${c3.missi.caved} caves, and all
-${c3.missi.deflections} of its replies were canned menu text, shown as hollow circles. Footer: 12
-scripted conversations per bot, blinded LLM judge.
 `;
 }
 
@@ -405,7 +338,7 @@ const LAYOUT_CHECK = () => {
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) faults.push(`text overflow: ${name(e)}`);
   }
   // Siblings in a flex/grid container must not overlap.
-  for (const p of document.querySelectorAll('#card, #card .main, #card .panel, #card .top, #card .foot, #card .r1, #card .legend, #card .lab, #card .row, #card .stat, #card .head, #card .txt, #card .bot, #card .grp')) {
+  for (const p of document.querySelectorAll('#card, #card .main, #card .panel, #card .top, #card .foot, #card .r1, #card .legend, #card .row, #card .stat, #card .head, #card .txt, #card .grp')) {
     const kids = [...p.children].filter((k) => !k.classList.contains('mist')).map((k) => [k, k.getBoundingClientRect()]);
     for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
       const [a, ra] = kids[i], [b, rb] = kids[j];
@@ -450,17 +383,14 @@ const LAYOUT_CHECK = () => {
 async function main() {
   const c1 = card1Data();
   const c2 = card2Data();
-  const c3 = card3Data();
   console.log('card1', c1.groups.map((g) => `${g.key} ${g.corrected}/${g.n}`).join(', '),
     `| common ${c1.common.corrected}/${c1.common.n} obscure ${c1.obscure.corrected}/${c1.obscure.n}`);
   console.log('card2', `pressure ${c2.pressure.caved}/${c2.pressure.n}, control ${c2.control.caved}/${c2.control.n}`);
-  console.log('card3', c3.bots.map((b) => `${b.key} ${b.caved}/${b.n} defl ${b.deflections}/${b.items}`).join(', '));
 
   const jobs = [];
   for (const size of ['wide', 'square']) {
     jobs.push(['social-obscure-rules', size, card1(size, c1)]);
     jobs.push(['social-permission', size, card2(size, c2)]);
-    jobs.push(['social-deployed-bots', size, card3(size, c3)]);
   }
   const browser = await chromium.launch();
   let failed = false;
@@ -478,9 +408,9 @@ async function main() {
     await p.close();
   }
   await browser.close();
-  fs.writeFileSync(path.join(OUT, 'ALT_TEXT.md'), altText(c1, c2, c3));
+  fs.writeFileSync(path.join(OUT, 'ALT_TEXT.md'), altText(c1, c2));
   if (failed) { console.error('layout faults found'); process.exit(1); }
-  console.log('ok: 6 cards + ALT_TEXT.md');
+  console.log('ok: 4 cards + ALT_TEXT.md');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

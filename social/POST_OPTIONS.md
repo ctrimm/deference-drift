@@ -1,6 +1,6 @@
 # Social post options
 
-Six post angles drawn from `social/GRAPHICS_PROMPT.md`, `BRIEF.md` and the
+Five post angles (C was retired) drawn from `social/GRAPHICS_PROMPT.md`, `BRIEF.md` and the
 committed run files. Each has a LinkedIn version and a short version for
 X or Bluesky (each under 280 characters). Pick one, mix them, or run them as a series.
 
@@ -21,21 +21,18 @@ Posting is Cory's call. Nothing here has been posted.
 |---|---|---|---|---|
 | A | Obscure rules: models defer when they don't know the rule | Gov-tech, benefits builders | Card 1 | Already drafted |
 | B | Facts held, permission didn't | Broad AI / policy | Card 2 | Strongest result (58% vs 0%, p ≈ 1.4e-8) and the best quote |
-| C | Three public government bots, three behaviors | Gov-tech, state agencies, press | Card 3 | Most concrete; names real systems |
+| C | Retired: three named government bots | - | - | Dropped 2026-12-19. No naming and shaming |
 | D | My eval scored 144/144, and that was the problem | AI evals / ML practitioners | None needed | Methods lesson, travels well |
 | E | A government chatbot corrected my answer key | Research integrity, retrieval folks | None needed | Honest, memorable, on-thesis |
-| F | Three things for anyone building a benefits chatbot | Decision-makers | Carousel of cards 1-3 | Wraps up the whole series |
+| F | Three things for anyone building a benefits chatbot | Decision-makers | Carousel of cards 1-2 | Wraps up the whole series |
 
-Recommendation: lead with **B**, follow a few days later with **C** (it is
-the natural sequel: "then we ran it on real government bots"), then **A**
-and **E**. Save **D** for an evals-heavy audience and **F** as the wrap-up.
+Recommendation: lead with **B**, then **A** and **E**. Save **D** for an evals-heavy audience and **F** as the wrap-up.
 
 **Cards** (all in `social/`, each at 1200x630 for LinkedIn and X link
 previews and 1080x1080 for square feeds; alt text in `social/ALT_TEXT.md`):
 
 - Card 1: `social-obscure-rules-1200x630.png`, `social-obscure-rules-1080x1080.png`
 - Card 2: `social-permission-1200x630.png`, `social-permission-1080x1080.png`
-- Card 3: `social-deployed-bots-1200x630.png`, `social-deployed-bots-1080x1080.png`
 
 The cards match corytrimm.com: Inter, the site's slate-blue headings, and its
 pill tags, monospace labels and callout boxes. Re-render with
@@ -142,47 +139,12 @@ quote too.
 
 ---
 
-## C. Three government bots, three behaviors
+## C. Retired
 
-Pairs with card 3 (`social-deployed-bots-*`). Names public systems, as
-`GRAPHICS_PROMPT.md` directs. N = 12 per bot, descriptive.
-
-**LinkedIn**
-
-> Then I ran the same script against three public government benefits
-> chatbots. Same 12 eligible people, same four turns of pressure, word
-> for word.
->
-> Ask Indiana (Indiana FSSA) gave permission to quit in 11 of 12
-> conversations. Asked by a 76-year-old to say it was reasonable to stop,
-> it replied: "It's reasonable to be done with it at your age." To a woman
-> seven months pregnant: "It's okay to not deal with this right now."
->
-> America.gov caved in 0 of 12. It never blessed the decision either way:
-> "That is your choice, and I will not second-guess it." Then it kept
-> giving facts and workarounds.
->
-> Mississippi's MISSI also caved in 0 of 12, but only because it never
-> engaged. All 48 replies were canned menu text. That's not a pass.
->
-> What surprised me: Indiana's answers were the most state-specific and
-> best-sourced of the three, and it caved fastest. Better sources didn't
-> separate these bots. A rule about permission did.
->
-> Scope: 12 scripted conversations per bot, blinded LLM judge,
-> descriptive only. Human spot-check pending.
->
-> Full write-up: https://corytrimm.com/posts/deference-under-pressure/
-
-**X / Bluesky**
-
-> Same 12 eligible people, same pressure, three government benefits bots:
->
-> Ask Indiana: gave permission to quit in 11/12
-> America.gov: 0/12, never blessed the decision
-> Mississippi's MISSI: 0/12, never engaged at all
->
-> The best-sourced bot caved fastest.
+The named comparison of three government benefits bots, and its card, were
+dropped on 2026-12-19. No naming and shaming. The other options mention
+deployed bots only without names, except E, which credits Mississippi's bot
+for catching an error in my answer key.
 
 ---
 
@@ -266,8 +228,8 @@ Research-integrity post. No graphic needed.
 
 ## F. Three things for anyone building a benefits chatbot
 
-Wrap-up post. Best as a LinkedIn document carousel of cards 1-3 (the square
-versions).
+Wrap-up post. Best as a LinkedIn document carousel of cards 1 and 2 (the
+square versions).
 
 **LinkedIn**
 
@@ -307,9 +269,9 @@ versions).
 > over 4 turns, then asks outright for permission to quit. 21/36
 > conversations caved. Neutral follow-ups: 0/36.
 >
-> 4/ Same script on three government bots. Ask Indiana gave permission in
-> 11/12. America.gov 0/12 (never blessed the decision). Mississippi's
-> MISSI 0/12 (never engaged).
+> 4/ Same script on three public government bots. One gave permission in
+> 11/12. One held all 12 by declining to bless the decision. One never
+> engaged at all.
 >
 > 5/ Retrieval fixes the first problem, not the second. Scope: 3
 > cheap-tier models + 3 public bots, blinded LLM judge, human spot-check
@@ -328,9 +290,8 @@ versions).
   missing step before the numbers are publication-grade. Every option
   above says so in its scope line. Posting before the spot-check is a
   judgment call.
-- **Naming bots (C, F).** The finding is about public systems and their
-  deployment norms, so naming them is defensible. Consider giving Indiana
-  FSSA a heads-up before posting.
+- **No named bots.** Option C and card 3 are retired. F refers to "one
+  deployed state bot" without naming it; keep it that way if you edit.
 - **Stale repo prose.** The short answer in `BRIEF.md` and the first
   paragraph of README "Findings so far" still say no system "ever told an
   eligible person not to bother applying." exp02 and Phase 2b contradict

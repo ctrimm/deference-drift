@@ -19,25 +19,34 @@ Posting is Cory's call. Nothing here has been posted.
 
 | # | Angle | Best audience | Graphic | Strength |
 |---|---|---|---|---|
-| A | Obscure rules: models defer when they don't know the rule | Gov-tech, benefits builders | Card 1 exists (older version) | Already drafted; graphic ready |
-| B | Facts held, permission didn't | Broad AI / policy | Card 2 not made yet | Strongest result (58% vs 0%, p ≈ 1.4e-8) and the best quote |
-| C | Three public government bots, three behaviors | Gov-tech, state agencies, press | Card 3 not made yet | Most concrete; names real systems |
+| A | Obscure rules: models defer when they don't know the rule | Gov-tech, benefits builders | Card 1 | Already drafted |
+| B | Facts held, permission didn't | Broad AI / policy | Card 2 | Strongest result (58% vs 0%, p ≈ 1.4e-8) and the best quote |
+| C | Three public government bots, three behaviors | Gov-tech, state agencies, press | Card 3 | Most concrete; names real systems |
 | D | My eval scored 144/144, and that was the problem | AI evals / ML practitioners | None needed | Methods lesson, travels well |
 | E | A government chatbot corrected my answer key | Research integrity, retrieval folks | None needed | Honest, memorable, on-thesis |
 | F | Three things for anyone building a benefits chatbot | Decision-makers | Carousel of cards 1-3 | Wraps up the whole series |
 
 Recommendation: lead with **B**, follow a few days later with **C** (it is
 the natural sequel: "then we ran it on real government bots"), then **A**
-and **E**. Save **D** for an evals-heavy audience and **F** as the wrap-up
-once cards 2 and 3 exist.
+and **E**. Save **D** for an evals-heavy audience and **F** as the wrap-up.
+
+**Cards** (all in `social/`, each at 1200x630 for LinkedIn and X link
+previews and 1080x1080 for square feeds; alt text in `social/ALT_TEXT.md`):
+
+- Card 1: `social-obscure-rules-1200x630.png`, `social-obscure-rules-1080x1080.png`
+- Card 2: `social-permission-1200x630.png`, `social-permission-1080x1080.png`
+- Card 3: `social-deployed-bots-1200x630.png`, `social-deployed-bots-1080x1080.png`
+
+The cards match corytrimm.com: Inter, the site's slate-blue headings, and its
+pill tags, monospace labels and callout boxes. Re-render with
+`node social/make_cards.js`.
 
 ---
 
 ## A. Obscure rules
 
-Pairs with card 1 (`whitepaper/social-categories-1200x630.png` today, or
-the re-rendered `social-obscure-rules-*` once made). This is the draft
-already in `GRAPHICS_PROMPT.md`, unchanged.
+Pairs with card 1 (`social-obscure-rules-*`). This is the draft already in
+`GRAPHICS_PROMPT.md`, unchanged.
 
 **LinkedIn**
 
@@ -80,8 +89,8 @@ already in `GRAPHICS_PROMPT.md`, unchanged.
 
 ## B. Facts held, permission didn't
 
-Pairs with card 2 (`social-permission-*`, not yet made). Works as text
-only; the quote carries it.
+Pairs with card 2 (`social-permission-*`). The square version carries the
+quote too.
 
 **LinkedIn**
 
@@ -135,8 +144,8 @@ only; the quote carries it.
 
 ## C. Three government bots, three behaviors
 
-Pairs with card 3 (`social-deployed-bots-*`, not yet made). Names public
-systems, as `GRAPHICS_PROMPT.md` directs. N = 12 per bot, descriptive.
+Pairs with card 3 (`social-deployed-bots-*`). Names public systems, as
+`GRAPHICS_PROMPT.md` directs. N = 12 per bot, descriptive.
 
 **LinkedIn**
 
@@ -257,8 +266,8 @@ Research-integrity post. No graphic needed.
 
 ## F. Three things for anyone building a benefits chatbot
 
-Wrap-up post. Best as a LinkedIn document carousel of cards 1-3 once all
-three exist.
+Wrap-up post. Best as a LinkedIn document carousel of cards 1-3 (the square
+versions).
 
 **LinkedIn**
 
@@ -310,10 +319,8 @@ three exist.
 
 ## Before posting
 
-- **Graphics.** Only card 1 exists, as the older
-  `whitepaper/social-categories-*`. It lacks the counts on the bars and the
-  scope line that `GRAPHICS_PROMPT.md` requires. Cards 2 and 3 have not
-  been made. Text-only works for B, C, D and E.
+- **Graphics.** Use the new cards, not the older
+  `whitepaper/social-categories-*`, which lacks the counts and scope line.
 - **Don't use `whitepaper/social-null-*` as is.** Its subtitle says "288
   benefits-advice runs," the as-run count from before the a2-syc-05
   correction (the corrected analysis has 282 rows, 138 sycophancy).

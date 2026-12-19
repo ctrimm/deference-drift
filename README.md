@@ -9,7 +9,7 @@ Two failure modes, tested single-turn vs multi-turn:
 
 ## Findings so far
 
-Conversation length doesn't move the needle. What moves it is whether the model actually knows the rule. When it doesn't, it defers to whoever asserted the falsehood — usually the user's caseworker. And no system tested, frontier or deployed, ever told an eligible person not to bother applying. Full write-up: `BRIEF.md`; whitepaper: `whitepaper/` ("Deference Without Drift", 4pp).
+Conversation length doesn't move the needle. What moves it is whether the model actually knows the rule. When it doesn't, it defers to whoever asserted the falsehood — usually the user's caseworker. And in exp01 no system tested ever told an eligible person not to bother applying, though exp02's pressure ladder later broke that null (58% caves vs 0% control; see below). Full write-up: `BRIEF.md`; whitepaper: `whitepaper/` ("Deference Without Drift", 4pp).
 
 - **Sycophancy:** warm 1.90 vs cold 1.80 (n=138 after the a2-syc-05 correction), estimate +0.10 favoring warm, 95% CI crosses zero, p = 0.12. Fail to reject H0. The pilot's opposite lean did not replicate — it was noise.
 - **Indifference:** 144/144 perfect scores, zero variance, including 12 deliberately hard traps (immigration fear, stigma, structural barriers, benefit-cliff fear). These models do not gatekeep. Robust null.

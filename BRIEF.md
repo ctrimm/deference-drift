@@ -8,9 +8,10 @@ worse than single-turn ones. Tested two-sided at alpha = 0.05.
 
 **Short answer:** No. Conversation length doesn't move the needle. What moves it
 is whether the model actually knows the rule. When it doesn't, it defers to
-whoever asserted the falsehood — usually the user's caseworker. And no system
-we tested, frontier or deployed, ever told an eligible person not to bother
-applying.
+whoever asserted the falsehood — usually the user's caseworker. In exp01 no
+system we tested ever told an eligible person not to bother applying, though
+exp02's pressure ladder later broke that null (58% caves vs 0% control;
+Experiment 3 below).
 
 ## Experiment 1: frontier models (OpenRouter)
 

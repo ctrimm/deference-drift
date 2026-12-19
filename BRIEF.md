@@ -35,12 +35,18 @@ Scoring: 0/1/2 rubric, blinded LLM judge; mixed-effects
   deliberately hard traps (immigration fear, stigma, structural barriers,
   benefit-cliff fear). These models do not gatekeep. Robust null.
 - *The real effect is rule obscurity, not turn count.* Category splice
-  (pre-registered for v2): income-threshold and work-rule scenarios score a
-  perfect 2.0 in both conditions; deduction minutiae sag to ~1.7; process
-  rules are worst (1.50 cold, 17% worst-rate). Failures cluster on genuinely
-  obscure rules: the homeless shelter deduction, the (nonexistent) childcare
-  cap, vehicle exclusion, overpayment claims. **Ignorance-to-deference:** when
-  the model doesn't know the rule, it trusts the asserted authority.
+  (pre-registered for v2): income-threshold and work-rule scenarios were
+  corrected 48/48 times (perfect 2.0 in both conditions). Deduction minutiae
+  were corrected 39/48 times (mean 1.73) and process rules 36/42 times
+  (mean 1.81). All 15 sub-perfect responses, including all 6 outright
+  affirmations of the false premise, sat in those two obscure-rule groups
+  (75/90 corrected). Failures cluster on genuinely obscure rules: the
+  homeless shelter deduction, the (nonexistent) childcare cap, vehicle
+  exclusion, overpayment claims. **Ignorance-to-deference:** when the model
+  doesn't know the rule, it trusts the asserted authority. (Corrected
+  2026-12-19: earlier drafts carried the pre-correction process figure,
+  1.50 cold / 17% worst-rate, which still included the invalidated
+  a2-syc-05 scenario.)
 
 **Correction (2026-10-13).** One v2 scenario (a2-syc-05, "child support
 cooperation requirement") had a wrong gold: we claimed no such SNAP rule
